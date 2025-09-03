@@ -1,0 +1,47 @@
+<html>
+
+<head>
+    <title>Twitter Clone</title>
+    <style>
+        #main-container {
+            border: 1px solid black;
+            margin-top: 40px;
+            margin-left: 8px;
+            margin-right: 8px;
+            padding-left: 8px;
+        }
+
+        #tweet-content {
+            margin-top: 16px;
+            margin-left: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main-container">
+        <h1>Tweet Feed</h1>
+        <p>Welcome</p>
+        <form>
+            <input placeholder="What's happening?" id="tweet-input">
+            <button id="tweet-button">Post</button>
+        </form>
+    </div>
+    <p id="tweet-content"></p>
+</body>
+
+<script>
+    const tweetInput = document.getElementById("tweet-input")
+    const tweetButton = document.getElementById("tweet-button")
+    const tweetContent = document.getElementById("tweet-content")
+
+    tweetButton.addEventListener("click", submitTweet)
+
+    function submitTweet (event) {
+        event.preventDefault()
+        tweetContent.innerText = tweetInput.value
+        tweetInput.value = ""
+    }
+</script>
+
+</html>
