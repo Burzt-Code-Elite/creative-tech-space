@@ -34,12 +34,19 @@
     const tweetInput = document.getElementById("tweet-input")
     const tweetButton = document.getElementById("tweet-button")
     const tweetContent = document.getElementById("tweet-content")
+    let tweet = ''
 
-    tweetButton.addEventListener("click", submitTweet)
+    tweetInput.addEventListener("input", handleTweetInput)
+    tweetButton.addEventListener("click", handleTweetButton)
 
-    function submitTweet (event) {
+    function handleTweetInput (event) {
+        tweet = tweetInput.value
+        console.log(tweet)
+    }
+
+    function handleTweetButton (event) {
         event.preventDefault()
-        tweetContent.innerText = tweetInput.value
+        tweetContent.innerText = tweet
         tweetInput.value = ""
     }
 </script>
